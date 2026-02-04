@@ -77,6 +77,16 @@ module "eks" {
       groups   = ["system:masters"]
     },
   ]
+  aws_auth_roles = [
+    {
+      # 아까 에러 메시지에 떴던 그 SSO Role ARN입니다.
+      rolearn  = "arn:aws:iam::221082213648:role/AWSReservedSSO_AdministratorAccess_102024c7079220c9"
+      username = "sso-admin"
+      groups   = ["system:masters"]
+    }
+  ]
+
+
 
   aws_auth_accounts = [
     "221082213648"
